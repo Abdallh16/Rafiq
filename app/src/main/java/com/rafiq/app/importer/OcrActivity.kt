@@ -94,32 +94,57 @@ class OcrActivity : BaseActivity() {
                 pageCount = renderer.pageCount
                 runOnUiThread { binding.pageText.text = "0 / $pageCount" }
 
+                var totalChars = 0
+                var totalMs = 0L
+
                 for (index in 0 until pageCount) {
                     if (Ocr.cancelRequested) break
                     val page = renderer.openPage(index)
-                    val scale = 2f
-                    val bitmap = Bitmap.createBitmap(
-                        (page.width * scale).toInt().coerceAtLeast(1),
-                        (page.height * scale).toInt().coerceAtLeast(1),
-                        Bitmap.Config.ARGB_8888
-                    )
+
+                    // Target roughly 300 dpi for an A4 page. Rendering at the page's own point size
+                    // gave the engine an image whose text was too small to segment, which is why
+                    // whole pages came back as one line.
+                    val targetWidth = 2400f
+                    var width = (page.width * (targetWidth / page.width)).toInt()
+                    var height = (page.height * (targetWidth / page.width)).toInt()
+                    val maxHeight = 3400
+                    if (height > maxHeight) {
+                        val factor = maxHeight.toFloat() / height
+                        width = (width * factor).toInt()
+                        height = maxHeight
+                    }
+                    width = width.coerceIn(600, 2600)
+                    height = height.coerceIn(600, 3600)
+
+                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
                     bitmap.eraseColor(Color.WHITE)
                     page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                     page.close()
 
-                    val text = Ocr.recognise(this, bitmap) { }
+                    val pageStarted = System.currentTimeMillis()
+                    val cleaned = Ocr.preprocess(bitmap)
                     bitmap.recycle()
+                    val text = Ocr.recognise(this, cleaned) { }
+                    val elapsed = System.currentTimeMillis() - pageStarted
+                    cleaned.recycle()
 
-                    if (text.isNotBlank()) {
-                        out.append(text.trim()).append("\n\n")
-                    }
+                    totalChars += text.trim().length
+                    totalMs += elapsed
+                    if (text.isNotBlank()) out.append(text.trim()).append("\n\n")
+
                     val done = index + 1
+                    val perPage = totalChars / done
                     runOnUiThread {
                         binding.pageText.text = "$done / $pageCount"
                         binding.pageProgress.setProgressCompat((done * 100) / pageCount, true)
-                        binding.status.text = "بقرأ الصفحة $done من $pageCount…"
+                        binding.status.text =
+                            "صفحة $done من $pageCount · ${text.trim().length} حرف · ${elapsed / 1000} ثانية · متوسط $perPage حرف/صفحة"
                     }
                 }
+                android.util.Log.i(
+                    "RafiqOcr",
+                    "done pages=$pageCount chars=$totalChars totalMs=$totalMs avgCharsPerPage=${if (pageCount > 0) totalChars / pageCount else 0}"
+                )
                 out.toString()
             } catch (t: Throwable) {
                 ""
@@ -143,7 +168,8 @@ class OcrActivity : BaseActivity() {
                 return@async
             }
             if (text.isBlank()) {
-                binding.status.text = "الصفحات دي مطلعتش نص مفهوم. جرّب صورة أوضح أو صوّر الصفحة تاني."
+                binding.status.text =
+                    "الصفحات دي مطلعتش نص مفهوم. شوف الأرقام فوق: لو عدد الحروف صفر، فالمشكلة في الصفحة نفسها أو في الموديل، مش في النص."
                 return@async
             }
             OcrResult.text = text

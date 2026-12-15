@@ -41,24 +41,50 @@ class HomeFragment : Fragment() {
     private fun refresh() {
         Bg.async({
             val stats = Repo.stats()
+            val streak = Repo.streakDays()
+            val today = Repo.reviewsToday()
             val all = Repo.subjects()
             val chapters = all.associate { it.id to Repo.chapters(it.id).size }
-            Triple(stats, all.take(4).map { it to (chapters[it.id] ?: 0) }, all.size)
-        }) { (stats, subjects, total) ->
+            HomeData(stats, all.take(4).map { it to (chapters[it.id] ?: 0) }, all.size, streak, today)
+        }) { data ->
             val b = binding ?: return@async
-            bind(b, stats, subjects, total)
+            bind(b, data.stats, data.subjects, data.total, data.streak, data.today)
         }
     }
+
+    private data class HomeData(
+        val stats: Stats,
+        val subjects: List<Pair<com.rafiq.app.data.Subject, Int>>,
+        val total: Int,
+        val streak: Int,
+        val today: Int
+    )
 
     private fun bind(
         b: FragmentHomeBinding,
         stats: Stats,
         subjects: List<Pair<com.rafiq.app.data.Subject, Int>>,
-        totalSubjects: Int
+        totalSubjects: Int,
+        streak: Int,
+        today: Int
     ) {
-        b.statSubjects.text = stats.subjects.toString()
-        b.statTopics.text = stats.topics.toString()
-        b.statDue.text = stats.dueCards.toString()
+        countUp(b.statSubjects, stats.subjects)
+        countUp(b.statTopics, stats.topics)
+        countUp(b.statDue, stats.dueCards)
+
+        b.streak.visibility = if (streak > 0) View.VISIBLE else View.GONE
+        b.streak.text = if (streak == 1) "يوم واحد متواصل" else "$streak أيام متواصلة"
+        val goal = 20
+        b.goalText.text = if (today >= goal) {
+            "هدف النهاردة خلص: $today مراجعة."
+        } else {
+            "هدف النهاردة: $today من $goal مراجعة"
+        }
+        b.face.mood = when {
+            today >= goal -> 2
+            streak > 0 -> 1
+            else -> 0
+        }
         b.progress.setProgressCompat(stats.masteryPercent, true)
         b.progressNote.text = if (stats.topics == 0) {
             "الإنجاز بيتحسب من شغلك الحقيقي، مش من بيانات جاهزة."
@@ -97,6 +123,14 @@ class HomeFragment : Fragment() {
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             }
             b.subjectsContainer.addView(more)
+        }
+    }
+
+    private fun countUp(view: android.widget.TextView, target: Int) {
+        android.animation.ValueAnimator.ofInt(0, target).apply {
+            duration = 550
+            addUpdateListener { view.text = it.animatedValue.toString() }
+            start()
         }
     }
 

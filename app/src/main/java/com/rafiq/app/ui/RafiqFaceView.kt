@@ -20,6 +20,15 @@ class RafiqFaceView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
 
+    /** 0 calm, 1 happy, 2 proud. The face reacts to what the student actually did. */
+    var mood: Int = 0
+        set(value) {
+            if (field != value) {
+                field = value
+                invalidate()
+            }
+        }
+
     private val primaryContainer = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimaryContainer, Color.LTGRAY)
     private val onPrimaryContainer = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimaryContainer, Color.BLACK)
     private val primary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorPrimary, Color.DKGRAY)
@@ -74,8 +83,20 @@ class RafiqFaceView @JvmOverloads constructor(
         val eyeR = r * 0.10f
         val eyeY = cy - r * 0.14f
         val eyeDx = r * 0.28f
-        canvas.drawCircle(cx - eyeDx, eyeY, eyeR, ink)
-        canvas.drawCircle(cx + eyeDx, eyeY, eyeR, ink)
+        if (mood == 2) {
+            val lid = Paint(ink).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = r * 0.06f
+                strokeCap = Paint.Cap.ROUND
+            }
+            arc.set(cx - eyeDx - r * 0.12f, eyeY - r * 0.08f, cx - eyeDx + r * 0.12f, eyeY + r * 0.10f)
+            canvas.drawArc(arc, 200f, 140f, false, lid)
+            arc.set(cx + eyeDx - r * 0.12f, eyeY - r * 0.08f, cx + eyeDx + r * 0.12f, eyeY + r * 0.10f)
+            canvas.drawArc(arc, 200f, 140f, false, lid)
+        } else {
+            canvas.drawCircle(cx - eyeDx, eyeY, eyeR, ink)
+            canvas.drawCircle(cx + eyeDx, eyeY, eyeR, ink)
+        }
 
         val brow = Paint(ink).apply {
             style = Paint.Style.STROKE
@@ -91,7 +112,19 @@ class RafiqFaceView @JvmOverloads constructor(
         canvas.drawCircle(cx + r * 0.46f, cy + r * 0.12f, r * 0.11f, cheek)
 
         smile.strokeWidth = r * 0.075f
-        arc.set(cx - r * 0.30f, cy + r * 0.02f, cx + r * 0.30f, cy + r * 0.44f)
-        canvas.drawArc(arc, 25f, 130f, false, smile)
+        when (mood) {
+            2 -> {
+                arc.set(cx - r * 0.34f, cy - r * 0.02f, cx + r * 0.34f, cy + r * 0.50f)
+                canvas.drawArc(arc, 20f, 140f, false, smile)
+            }
+            1 -> {
+                arc.set(cx - r * 0.30f, cy + r * 0.02f, cx + r * 0.30f, cy + r * 0.44f)
+                canvas.drawArc(arc, 25f, 130f, false, smile)
+            }
+            else -> {
+                arc.set(cx - r * 0.24f, cy + r * 0.10f, cx + r * 0.24f, cy + r * 0.34f)
+                canvas.drawArc(arc, 30f, 120f, false, smile)
+            }
+        }
     }
 }

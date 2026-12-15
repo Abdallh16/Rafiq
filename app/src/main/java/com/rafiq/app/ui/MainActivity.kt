@@ -53,6 +53,9 @@ class MainActivity : BaseActivity() {
     private fun show(tag: String, factory: () -> Fragment) {
         val manager = supportFragmentManager
         val transaction = manager.beginTransaction()
+        transaction.setCustomAnimations(
+            android.R.anim.fade_in, android.R.anim.fade_out, android.R.anim.fade_in, android.R.anim.fade_out
+        )
         manager.fragments.forEach { transaction.hide(it) }
 
         var target = manager.findFragmentByTag(tag)

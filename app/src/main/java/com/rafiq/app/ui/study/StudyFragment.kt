@@ -48,10 +48,18 @@ class StudyFragment : Fragment() {
         Bg.async({
             val due = Repo.dueCards()
             val all = Repo.cards()
-            Triple(due, all, Repo.stats())
-        }) { (due, all, stats) ->
+            Triple(due, all, Pair(Repo.reviewsToday(), Repo.streakDays()))
+        }) { (due, all, progress) ->
             val b = binding ?: return@async
-            b.dueCount.text = due.size.toString()
+            val today = progress.first
+            val streak = progress.second
+            android.animation.ValueAnimator.ofInt(0, due.size).apply {
+                duration = 450
+                addUpdateListener { b.dueCount.text = it.animatedValue.toString() }
+                start()
+            }
+            val goal = 20
+            b.goalLine.text = "النهاردة: $today من $goal · ${if (streak > 0) "$streak يوم متواصل" else "ابدأ سلسلة"}"
             b.dueNote.text = when {
                 all.isEmpty() -> "لسه مفيش بطاقات. ابدأ ببطاقة واحدة."
                 due.isEmpty() -> "مفيش مراجعات مستحقة دلوقتي. أقرب مراجعة ${nextDue(all)}."
@@ -74,6 +82,12 @@ class StudyFragment : Fragment() {
                 row.more.setOnClickListener { cardMenu(card) }
                 row.root.setOnClickListener { cardMenu(card) }
                 b.cardsContainer.addView(row.root)
+                if (b.cardsContainer.childCount == 1) {
+                    b.cardsContainer.layoutAnimation = android.view.animation.AnimationUtils.loadLayoutAnimation(
+                        requireContext(), R.anim.layout_fall_down
+                    )
+                    b.cardsContainer.scheduleLayoutAnimation()
+                }
             }
             b.emptyCards.visibility = if (all.isEmpty()) View.VISIBLE else View.GONE
         }

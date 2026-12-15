@@ -494,6 +494,48 @@ object Repo {
         }
     }
 
+    /** How many review answers were given since local midnight. */
+    fun reviewsToday(now: Long = System.currentTimeMillis()): Int {
+        val start = java.util.Calendar.getInstance().apply {
+            timeInMillis = now
+            set(java.util.Calendar.HOUR_OF_DAY, 0)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        return firstInt("SELECT COUNT(*) FROM review_log WHERE reviewed_at >= ?", arrayOf(start.toString()))
+    }
+
+    /** Consecutive days with at least one review, counting back from today. */
+    fun streakDays(now: Long = System.currentTimeMillis()): Int {
+        val days = query(
+            "SELECT DISTINCT date(reviewed_at / 1000, 'unixepoch', 'localtime') AS d FROM review_log ORDER BY d DESC LIMIT 400"
+        ) { it.getString(0) }
+        if (days.isEmpty()) return 0
+        val format = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US)
+        val calendar = java.util.Calendar.getInstance()
+        var streak = 0
+        for (day in days) {
+            val expected = format.format(calendar.time)
+            if (day == expected) {
+                streak++
+                calendar.add(java.util.Calendar.DAY_OF_YEAR, -1)
+            } else if (streak == 0) {
+                // allow today to be empty but yesterday to count
+                calendar.add(java.util.Calendar.DAY_OF_YEAR, -1)
+                if (day == format.format(calendar.time)) {
+                    streak++
+                    calendar.add(java.util.Calendar.DAY_OF_YEAR, -1)
+                } else {
+                    break
+                }
+            } else {
+                break
+            }
+        }
+        return streak
+    }
+
     // ------------------------------------------------------------ whole store
 
     fun wipeAllData() {

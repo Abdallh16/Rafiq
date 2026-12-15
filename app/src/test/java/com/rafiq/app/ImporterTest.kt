@@ -17,7 +17,14 @@ class ImporterTest {
     @Test
     fun topicKeywordBecomesTopic() {
         val lines = Importer.analyse("أركان العقد\nنص الشرح.")
-        assertEquals(2, lines[0].role)
+        assertEquals(4, lines[0].role)
+    }
+
+    @Test
+    fun faslAndMabhathAreDistinctLevels() {
+        assertEquals(2, Importer.analyse("الفصل الأول\nنص").first().role)
+        assertEquals(3, Importer.analyse("المبحث الثاني\nنص").first().role)
+        assertEquals(1, Importer.analyse("الباب الأول\nنص").first().role)
     }
 
     @Test

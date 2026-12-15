@@ -49,6 +49,15 @@
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
+        <ImageButton
+            android:id="@+id/btnImport"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="استيراد ملف"
+            android:src="@drawable/ic_import" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAdd"
             style="@style/Widget.Material3.Button.TonalButton"
@@ -72,7 +81,8 @@
             android:paddingStart="16dp"
             android:paddingTop="8dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="24dp" />
+            android:paddingBottom="24dp"
+            android:layoutAnimation="@anim/layout_fall_down" />
 
         <LinearLayout
             android:id="@+id/empty"

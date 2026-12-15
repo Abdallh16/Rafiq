@@ -14,9 +14,17 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object Ocr {
 
+    private const val TAG = "RafiqOcr"
+
+    /**
+     * The engine inside tess-two is Tesseract 3.05 (checked against the shipped native library),
+     * so the model must be the legacy-compatible one. tessdata_fast and tessdata_best are
+     * Tesseract 4 LSTM-only files and produce almost nothing with this engine.
+     */
     const val MODEL_URL =
-        "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/ara.traineddata"
-    const val MODEL_BYTES = 1_432_056L
+        "https://raw.githubusercontent.com/tesseract-ocr/tessdata/3.04.00/ara.traineddata"
+    const val MODEL_BYTES = 6_315_068L
+    private const val MIN_MODEL_BYTES = 5_000_000L
     private const val DIR = "tessdata"
     private const val MODEL = "ara.traineddata"
 
@@ -27,7 +35,7 @@ object Ocr {
 
     fun modelFile(context: Context): File = File(modelDir(context), MODEL)
 
-    fun isModelReady(context: Context): Boolean = modelFile(context).let { it.exists() && it.length() > 1_000_000 }
+    fun isModelReady(context: Context): Boolean = modelFile(context).let { it.exists() && it.length() > MIN_MODEL_BYTES }
 
     /** Streams the model to a temp file, then renames it, so a dropped connection cannot leave a broken model. */
     fun download(context: Context, onProgress: (Int, Long) -> Unit): Boolean {
@@ -62,7 +70,7 @@ object Ocr {
                     }
                 }
             }
-            if (temp.length() < 1_000_000) {
+            if (temp.length() < MIN_MODEL_BYTES) {
                 temp.delete()
                 return false
             }
@@ -83,16 +91,25 @@ object Ocr {
     fun recognise(context: Context, bitmap: Bitmap, onPageProgress: (Int) -> Unit = {}): String {
         if (cancelRequested) return ""
         val api = TessBaseAPI()
+        val started = System.currentTimeMillis()
         return try {
             val ok = api.init(modelDir(context).absolutePath, "ara")
-            if (!ok) return ""
+            if (!ok) {
+                android.util.Log.e(TAG, "init failed: ${modelFile(context).absolutePath} size=${modelFile(context).length()}")
+                return ""
+            }
             api.pageSegMode = TessBaseAPI.PageSegMode.PSM_AUTO
             api.setImage(bitmap)
             onPageProgress(50)
             val text = api.utF8Text ?: ""
             onPageProgress(100)
+            android.util.Log.i(
+                TAG,
+                "page ${bitmap.width}x${bitmap.height} chars=${text.length} ms=${System.currentTimeMillis() - started}"
+            )
             text
         } catch (t: Throwable) {
+            android.util.Log.e(TAG, "recognise failed", t)
             ""
         } finally {
             try {
@@ -104,6 +121,52 @@ object Ocr {
 
     fun reset() {
         cancelRequested = false
+    }
+
+    /**
+     * Greyscale plus a 2%/98% contrast stretch. Scans are usually grey and washed out, and the
+     * classic Tesseract classifier does better on a full-range image.
+     */
+    fun preprocess(source: Bitmap): Bitmap {
+        val width = source.width
+        val height = source.height
+        val pixels = IntArray(width * height)
+        source.getPixels(pixels, 0, width, 0, 0, width, height)
+
+        val histogram = IntArray(256)
+        for (pixel in pixels) {
+            val grey = (((pixel shr 16) and 0xFF) * 77 + ((pixel shr 8) and 0xFF) * 151 + (pixel and 0xFF) * 28) shr 8
+            histogram[grey]++
+        }
+        val total = pixels.size
+        var accumulator = 0
+        var low = 0
+        for (value in 0..255) {
+            accumulator += histogram[value]
+            if (accumulator > total * 0.02) {
+                low = value
+                break
+            }
+        }
+        accumulator = 0
+        var high = 255
+        for (value in 255 downTo 0) {
+            accumulator += histogram[value]
+            if (accumulator > total * 0.02) {
+                high = value
+                break
+            }
+        }
+        val range = (high - low).coerceAtLeast(1)
+
+        val output = IntArray(pixels.size)
+        for (index in pixels.indices) {
+            val pixel = pixels[index]
+            val grey = (((pixel shr 16) and 0xFF) * 77 + ((pixel shr 8) and 0xFF) * 151 + (pixel and 0xFF) * 28) shr 8
+            val stretched = (((grey - low) * 255) / range).coerceIn(0, 255)
+            output[index] = (0xFF shl 24) or (stretched shl 16) or (stretched shl 8) or stretched
+        }
+        return Bitmap.createBitmap(output, width, height, Bitmap.Config.ARGB_8888)
     }
 }
 

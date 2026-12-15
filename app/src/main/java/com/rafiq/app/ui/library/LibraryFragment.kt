@@ -44,6 +44,11 @@ class LibraryFragment : Fragment() {
         b.list.adapter = adapter
         b.btnBack.setOnClickListener { goUp() }
         b.btnAdd.setOnClickListener { addHere() }
+        b.btnImport.setOnClickListener {
+            startActivity(
+                android.content.Intent(requireContext(), com.rafiq.app.importer.ImportActivity::class.java)
+            )
+        }
         requireActivity().onBackPressedDispatcher.addCallback(
             viewLifecycleOwner,
             object : OnBackPressedCallback(true) {

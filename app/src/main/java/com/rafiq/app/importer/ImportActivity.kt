@@ -87,7 +87,7 @@ class ImportActivity : BaseActivity() {
             text
         }) { text ->
             val trimmed = text.trim()
-            if (trimmed.length < 120) {
+            if (trimmed.length < 40) {
                 scannedUri = uri
                 binding.btnOcr.visibility = View.VISIBLE
                 binding.status.text =
@@ -111,9 +111,13 @@ class ImportActivity : BaseActivity() {
             binding.btnCreate.isEnabled = false
             return
         }
-        binding.status.text = "$headings عنوان و$body سطر نص. اضغط على أي عنوان تعدّله، وزرار النوع بيغيّره."
+        binding.status.text = if (headings == 0) {
+            "$body سطر نص ومفيش عناوين واضحة. تقدر تنشئ على طول وهيتحط كله تحت «عام ← مقدمة»، وبعدين تقسّمه من المكتبة."
+        } else {
+            "$headings عنوان و$body سطر نص. اضغط على أي عنوان تعدّله، وزرار النوع بيغيّره."
+        }
         adapter.submit(lines)
-        binding.btnCreate.isEnabled = headings > 0
+        binding.btnCreate.isEnabled = true
         binding.subjectBox.visibility = View.VISIBLE
         if (binding.subjectName.text.isNullOrBlank()) binding.subjectName.setText("مادة جديدة")
     }
@@ -124,9 +128,16 @@ class ImportActivity : BaseActivity() {
             Toast.makeText(this, "اكتب اسم المادة الأول.", Toast.LENGTH_SHORT).show()
             return
         }
+        if (lines.isEmpty()) {
+            Toast.makeText(this, "مفيش نص جاهز للإنشاء.", Toast.LENGTH_SHORT).show()
+            return
+        }
         binding.btnCreate.isEnabled = false
-        Bg.async({ Importer.create(title, lines) }) {
+        binding.status.text = "بننشئ المحتوى…"
+        Bg.async({ Importer.create(title, lines) }) { subjectId ->
+            binding.status.text = "تم. المادة اتعملت وفيها ${lines.size} سطر."
             Toast.makeText(this, "تم إنشاء المادة. تقدر تعدّل أي حاجة من المكتبة.", Toast.LENGTH_LONG).show()
+            setResult(RESULT_OK)
             finish()
         }
     }
