@@ -15,9 +15,20 @@ import java.util.zip.ZipInputStream
  */
 object Importer {
 
-    data class Line(var text: String, var role: Int) // 0 body, 1 chapter, 2 topic
+    /** Roles keep the book's own order: 1 باب, 2 فصل, 3 مبحث, 4 موضوع, 0 body text. */
+    data class Line(var text: String, var role: Int)
 
-    private val chapterWords = listOf("الباب", "باب", "الفصل", "فصل", "القسم", "الجزء", "المبحث")
+    fun roleLabel(role: Int): String = when (role) {
+        1 -> "باب"
+        2 -> "فصل"
+        3 -> "مبحث"
+        4 -> "موضوع"
+        else -> "نقطة"
+    }
+
+    private val babWords = listOf("الباب", "باب", "القسم", "الجزء")
+    private val faslWords = listOf("الفصل", "فصل")
+    private val mabhathWords = listOf("المبحث", "مبحث")
     private val topicWords = listOf(
         "المطلب", "مطلب", "تعريف", "أركان", "شروط", "أنواع", "الاستثناءات", "استثناء",
         "المسألة", "الفرع", "الخصائص", "الأحكام", "أحكام"
@@ -97,17 +108,21 @@ object Importer {
         val numbered = Regex("^[0-9٠-٩]+\\s*[-.)]").containsMatchIn(line)
         val endsWithColon = line.endsWith(":")
         val words = line.split(' ').size
-        val startsChapter = chapterWords.any { line.startsWith(it) }
+        val startsBab = babWords.any { line.startsWith(it) }
+        val startsFasl = faslWords.any { line.startsWith(it) }
+        val startsMabhath = mabhathWords.any { line.startsWith(it) }
         val startsTopic = topicWords.any { line.startsWith(it) }
         val looksLikeHeading = words <= 7 && line.length <= 60 &&
             sentenceEnds.none { line.endsWith(it) } &&
             line.any { it in '\u0600'..'\u06FF' }
         return when {
-            startsChapter -> 1
-            startsTopic -> 2
-            endsWithColon && words <= 12 -> 2
-            numbered && words <= 10 -> 2
-            looksLikeHeading -> 2
+            startsBab -> 1
+            startsFasl -> 2
+            startsMabhath -> 3
+            startsTopic -> 4
+            endsWithColon && words <= 12 -> 4
+            numbered && words <= 10 -> 4
+            looksLikeHeading -> 4
             else -> 0
         }
     }
@@ -119,11 +134,11 @@ object Importer {
         var topicId = -1L
         for (line in lines) {
             when (line.role) {
-                1 -> {
+                1, 2, 3 -> {
                     chapterId = com.rafiq.app.data.Repo.addChapter(subjectId, line.text)
                     topicId = -1L
                 }
-                2 -> {
+                4 -> {
                     if (chapterId < 0) chapterId = com.rafiq.app.data.Repo.addChapter(subjectId, "عام")
                     topicId = com.rafiq.app.data.Repo.addTopic(chapterId, line.text)
                 }

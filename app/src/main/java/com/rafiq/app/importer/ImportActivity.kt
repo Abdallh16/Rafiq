@@ -21,9 +21,18 @@ class ImportActivity : BaseActivity() {
     private var lines: List<Importer.Line> = emptyList()
     private val adapter = LineAdapter()
 
+    private var scannedUri: Uri? = null
+
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri ?: return@registerForActivityResult
         loadFile(uri)
+    }
+
+    private val runOcr = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK && OcrResult.text.isNotBlank()) {
+            analyse(OcrResult.text)
+            OcrResult.text = ""
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +55,13 @@ class ImportActivity : BaseActivity() {
             )
         }
         binding.btnPaste.setOnClickListener { pasteText() }
+        binding.btnOcr.setOnClickListener {
+            val uri = scannedUri ?: return@setOnClickListener
+            runOcr.launch(
+                android.content.Intent(this, OcrActivity::class.java)
+                    .putExtra(OcrActivity.EXTRA_URI, uri.toString())
+            )
+        }
         binding.btnCreate.setOnClickListener { create() }
         binding.btnCreate.isEnabled = false
         binding.btnPaste.isEnabled = true
@@ -72,12 +88,16 @@ class ImportActivity : BaseActivity() {
         }) { text ->
             val trimmed = text.trim()
             if (trimmed.length < 120) {
+                scannedUri = uri
+                binding.btnOcr.visibility = View.VISIBLE
                 binding.status.text =
-                    "الملف ده مفيهوش طبقة نص (غالبًا صور ممسوحة ضوئيًا). مفيش OCR جوه التطبيق، " +
-                        "فاستخدم Google Lens أو Drive تحوّل الصفحات لنص، وبعدها اضغط «الصق النص»."
+                    "الملف ده مفيهوش طبقة نص (غالبًا صور ممسوحة ضوئيًا). اضغط «شغّل OCR» ليقرأ الصفحات " +
+                        "على تليفونك، أو «الصق نص» لو عندك النص جاهز."
                 binding.btnCreate.isEnabled = false
                 return@async
             }
+            scannedUri = null
+            binding.btnOcr.visibility = View.GONE
             analyse(trimmed)
         }
     }
@@ -130,7 +150,7 @@ class ImportActivity : BaseActivity() {
         override fun onBindViewHolder(holder: Holder, position: Int) {
             val line = rows[position]
             holder.binding.text.text = line.text
-            holder.binding.role.text = if (line.role == 1) "باب" else "موضوع"
+            holder.binding.role.text = Importer.roleLabel(line.role)
 
             holder.binding.text.setOnClickListener {
                 val at = holder.bindingAdapterPosition
@@ -146,8 +166,10 @@ class ImportActivity : BaseActivity() {
                 if (at == RecyclerView.NO_POSITION) return@setOnClickListener
                 line.role = when (line.role) {
                     1 -> 2
-                    2 -> 1
-                    else -> 2
+                    2 -> 3
+                    3 -> 4
+                    4 -> 1
+                    else -> 1
                 }
                 notifyItemChanged(at)
             }

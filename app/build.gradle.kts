@@ -30,6 +30,7 @@ android {
         versionName = "1.0.0"
         resourceConfigurations += listOf("ar")
         vectorDrawables.useSupportLibrary = true
+        ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
 
     buildTypes {
@@ -79,5 +80,6 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.1")
     implementation("androidx.documentfile:documentfile:1.0.1")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation("com.rmtheis:tess-two:9.1.0")
     testImplementation("junit:junit:4.13.2")
 }
