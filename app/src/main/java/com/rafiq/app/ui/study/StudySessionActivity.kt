@@ -104,6 +104,13 @@ class StudySessionActivity : BaseActivity() {
     }
 
     private fun showSummary(total: Int) {
+        if (total > 0) {
+            binding.reward.visibility = View.VISIBLE
+            binding.rewardFace.mood = 2
+            binding.rewardFace.scaleX = 0.4f
+            binding.rewardFace.scaleY = 0.4f
+            binding.rewardFace.animate().scaleX(1f).scaleY(1f).setDuration(320).start()
+        }
         binding.question.text = if (total == 0) {
             "مفيش حاجة اتراجعت."
         } else {

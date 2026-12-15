@@ -66,6 +66,21 @@
                     android:layout_marginTop="16dp"
                     android:background="?attr/colorOutlineVariant" />
 
+                <LinearLayout
+                    android:id="@+id/reward"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <com.rafiq.app.ui.RafiqFaceView
+                        android:id="@+id/rewardFace"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/answer"
                     android:layout_width="match_parent"
@@ -97,7 +112,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="أعد"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnHard"
@@ -107,7 +122,7 @@
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="صعب"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGood"
@@ -116,7 +131,7 @@
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="جيد"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEasy"
@@ -126,6 +141,6 @@
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:text="سهل"
-            android:textSize="12sp" />
+            android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>

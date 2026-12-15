@@ -60,6 +60,20 @@ class StudyFragment : Fragment() {
             }
             val goal = 20
             b.goalLine.text = "النهاردة: $today من $goal · ${if (streak > 0) "$streak يوم متواصل" else "ابدأ سلسلة"}"
+            b.goalProgress.setProgressCompat(((today * 100) / goal).coerceIn(0, 100), true)
+
+            val next = due.firstOrNull()
+            if (next == null) {
+                b.peekCard.visibility = View.GONE
+            } else {
+                b.peekCard.visibility = View.VISIBLE
+                b.peekQuestion.text = next.front
+            }
+            b.face.mood = when {
+                today >= goal -> 2
+                streak > 0 -> 1
+                else -> 0
+            }
             b.dueNote.text = when {
                 all.isEmpty() -> "لسه مفيش بطاقات. ابدأ ببطاقة واحدة."
                 due.isEmpty() -> "مفيش مراجعات مستحقة دلوقتي. أقرب مراجعة ${nextDue(all)}."

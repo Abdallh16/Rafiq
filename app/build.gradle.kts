@@ -31,8 +31,8 @@ android {
         applicationId = "com.rafiq.app"
         minSdk = 29
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
         resourceConfigurations += listOf("ar")
         vectorDrawables.useSupportLibrary = true
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
