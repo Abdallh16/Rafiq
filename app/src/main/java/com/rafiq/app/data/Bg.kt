@@ -12,7 +12,9 @@ import java.util.concurrent.Executors
 object Bg {
     private const val TAG = "RafiqDb"
 
-    private val exec = Executors.newSingleThreadExecutor { r ->
+    // Two threads: SQLite serialises its own writes, and a single slow task (OCR, a big
+    // import) can no longer freeze every read in the app behind it.
+    private val exec = Executors.newFixedThreadPool(2) { r ->
         Thread(r, "rafiq-db").apply { priority = Thread.NORM_PRIORITY }
     }
     private val main = Handler(Looper.getMainLooper())
@@ -23,6 +25,7 @@ object Bg {
 
     fun <T> async(work: () -> T, then: (T) -> Unit) {
         exec.execute {
+            val started = System.currentTimeMillis()
             val result = try {
                 work()
             } catch (t: Throwable) {
@@ -30,6 +33,8 @@ object Bg {
                 main.post { onError?.invoke(t) }
                 return@execute
             }
+            val elapsed = System.currentTimeMillis() - started
+            if (elapsed > 800) Log.w(TAG, "slow background task: ${elapsed}ms")
             main.post {
                 try {
                     then(result)

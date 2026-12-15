@@ -99,7 +99,12 @@ class LibraryFragment : Fragment() {
                         Row(s.id, s.title, "${chapters.size} باب · $topics موضوع")
                     }
                 }) { rows ->
-                    show(rows, "مفيش مواد لسه. اضغط «مادة» وابدأ.")
+                    show(
+                        rows,
+                        "المادة = الكتاب أو الكورس اللي بتشتغل عليه.\n" +
+                            "تحتها هتضيف أبواب، وتحت كل باب موضوعات، وكل موضوع فيه عناصره.\n" +
+                            "اضغط «مادة» واكتب اسمها."
+                    )
                 }
             }
             1 -> {
@@ -113,7 +118,9 @@ class LibraryFragment : Fragment() {
                         val studied = topics.count { it.status > 0 }
                         Row(c.id, c.title, "${topics.size} موضوع · $studied تمت مذاكرته")
                     }
-                }) { rows -> show(rows, "مفيش أبواب في المادة دي.") }
+                }) { rows ->
+                    show(rows, "الأبواب بتقسّم المادة. اضغط «باب» واكتب اسمه، وبعدها هتضيف جواه موضوعات.")
+                }
             }
             2 -> {
                 b.title.text = chapterTitle
@@ -130,7 +137,9 @@ class LibraryFragment : Fragment() {
                         }
                         Row(t.id, t.title, "$items عنصر · $status")
                     }
-                }) { rows -> show(rows, "مفيش موضوعات. ضيف أول موضوع.") }
+                }) { rows ->
+                    show(rows, "الموضوع هو أصغر وحدة بتذاكرها. اضغط «موضوع» واكتب اسمه.")
+                }
             }
             else -> {
                 b.title.text = topicTitle
@@ -141,7 +150,9 @@ class LibraryFragment : Fragment() {
                     Repo.items(topicId).map { item ->
                         Row(item.id, ItemType.from(item.type).label, item.content)
                     }
-                }) { rows -> show(rows, "الموضوع فاضي. ضيف تعريف أو ركن أو أي عنصر.") }
+                }) { rows ->
+                    show(rows, "العناصر هي تفاصيل الموضوع: تعريف، ركن، شرط، نوع، استثناء، ملاحظة، سؤال. اضغط «عنصر».")
+                }
             }
         }
     }
@@ -181,6 +192,7 @@ class LibraryFragment : Fragment() {
     }
 
     private fun open(row: Row) {
+        android.util.Log.i("RafiqLibrary", "open: level=$level -> row ${row.id} (${row.title})")
         when (level) {
             0 -> {
                 subjectId = row.id
@@ -298,7 +310,14 @@ class LibraryFragment : Fragment() {
             holder.binding.title.text = row.title
             holder.binding.subtitle.text = row.subtitle
             holder.binding.badge.visibility = View.GONE
-            holder.binding.root.setOnClickListener { open(row) }
+
+            val click = View.OnClickListener {
+                android.util.Log.i("RafiqLibrary", "row tapped level=$level id=${row.id} title=${row.title}")
+                open(row)
+            }
+            holder.binding.root.setOnClickListener(click)
+            holder.binding.title.setOnClickListener(click)
+            holder.binding.subtitle.setOnClickListener(click)
             holder.binding.more.setOnClickListener { menu(row, it) }
         }
     }

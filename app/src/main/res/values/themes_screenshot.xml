@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used only by off-device screenshot tests: layoutlib cannot parse a multi-file
+         font family, so the same IBM Plex Sans Arabic file is referenced directly. -->
+    <style name="TextAppearance.Rafiq.Shot.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Shot.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">23sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Shot.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Shot.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Shot.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">12.5sp</item>
+    </style>
+    <style name="Theme.Rafiq.Screenshot" parent="Theme.Rafiq">
+        <item name="fontFamily">@font/plex_arabic_regular</item>
+        <item name="android:fontFamily">@font/plex_arabic_regular</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Rafiq.Shot.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Rafiq.Shot.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Rafiq.Shot.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Rafiq.Shot.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Rafiq.Shot.Caption</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Rafiq.Shot.Display</item>
+    </style>
+</resources>

@@ -45,10 +45,10 @@ class HomeFragment : Fragment() {
             val today = Repo.reviewsToday()
             val all = Repo.subjects()
             val chapters = all.associate { it.id to Repo.chapters(it.id).size }
-            HomeData(stats, all.take(4).map { it to (chapters[it.id] ?: 0) }, all.size, streak, today)
+            HomeData(stats, all.take(4).map { it to (chapters[it.id] ?: 0) }, all.size, streak, today, com.rafiq.app.data.Starter.nextStep())
         }) { data ->
             val b = binding ?: return@async
-            bind(b, data.stats, data.subjects, data.total, data.streak, data.today)
+            bind(b, data.stats, data.subjects, data.total, data.streak, data.today, data.next)
         }
     }
 
@@ -57,7 +57,8 @@ class HomeFragment : Fragment() {
         val subjects: List<Pair<com.rafiq.app.data.Subject, Int>>,
         val total: Int,
         val streak: Int,
-        val today: Int
+        val today: Int,
+        val next: com.rafiq.app.data.Starter.NextStep
     )
 
     private fun bind(
@@ -66,8 +67,25 @@ class HomeFragment : Fragment() {
         subjects: List<Pair<com.rafiq.app.data.Subject, Int>>,
         totalSubjects: Int,
         streak: Int,
-        today: Int
+        today: Int,
+        next: com.rafiq.app.data.Starter.NextStep
     ) {
+        // With no subjects the teaching card below already says what to do; two cards saying it
+        // is noise, so the next-step card only appears once there is something to step through.
+        b.nextCard.visibility = if (stats.subjects == 0) View.GONE else View.VISIBLE
+        b.nextTitle.text = next.title
+        b.nextBody.text = next.body
+        b.nextAction.text = next.action
+        b.nextAction.setOnClickListener {
+            when (next.kind) {
+                com.rafiq.app.data.Starter.NextStep.Action.ADD_SUBJECT -> addSubject()
+                com.rafiq.app.data.Starter.NextStep.Action.OPEN_LIBRARY ->
+                    (activity as? MainActivity)?.selectTab(R.id.nav_library)
+                com.rafiq.app.data.Starter.NextStep.Action.OPEN_STUDY ->
+                    (activity as? MainActivity)?.selectTab(R.id.nav_study)
+                com.rafiq.app.data.Starter.NextStep.Action.BUILD_MAP -> buildMap()
+            }
+        }
         countUp(b.statSubjects, stats.subjects)
         countUp(b.statTopics, stats.topics)
         countUp(b.statDue, stats.dueCards)
@@ -85,6 +103,8 @@ class HomeFragment : Fragment() {
             streak > 0 -> 1
             else -> 0
         }
+        // A 0% progress bar renders as a stray dot at the edge; hide it until it means something.
+        b.progress.visibility = if (stats.topics == 0) View.GONE else View.VISIBLE
         b.progress.setProgressCompat(stats.masteryPercent, true)
         b.progressNote.text = if (stats.topics == 0) {
             "الإنجاز بيتحسب من شغلك الحقيقي، مش من بيانات جاهزة."
@@ -124,6 +144,25 @@ class HomeFragment : Fragment() {
             }
             b.subjectsContainer.addView(more)
         }
+    }
+
+    private fun buildMap() {
+        Bg.async({
+            val subjects = Repo.subjects()
+            val subject = subjects.firstOrNull { it.id == Repo.prefs.lastSubjectId } ?: subjects.firstOrNull()
+            if (subject == null) 0 else Repo.buildMapFromLibrary(subject.id)
+        }) { created ->
+            if (created > 0) {
+                toast("تم بناء الخريطة: $created عقدة.")
+                (activity as? MainActivity)?.selectTab(R.id.nav_map)
+            } else {
+                toast("محتاج موضوعات الأول عشان الخريطة تتبني.")
+            }
+        }
+    }
+
+    private fun toast(text: String) {
+        if (isAdded) android.widget.Toast.makeText(requireContext(), text, android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun countUp(view: android.widget.TextView, target: Int) {

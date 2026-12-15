@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Rafiq" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#4FD8DF</item>
+        <item name="colorOnPrimary">#00363A</item>
+        <item name="colorPrimaryContainer">#004F53</item>
+        <item name="colorOnPrimaryContainer">#9CF1F6</item>
+        <item name="colorSecondary">#B0CCCE</item>
+        <item name="colorSecondaryContainer">#324B4D</item>
+        <item name="colorOnSecondaryContainer">#CCE8EA</item>
+        <item name="colorSurface">#0E1414</item>
+        <item name="colorSurfaceContainerLow">#161C1C</item>
+        <item name="colorSurfaceContainer">#1A2121</item>
+        <item name="colorSurfaceContainerHigh">#1F2626</item>
+        <item name="colorSurfaceContainerHighest">#242B2B</item>
+        <item name="colorOutlineVariant">#3F4848</item>
         <item name="fontFamily">@font/plex_arabic</item>
         <item name="android:fontFamily">@font/plex_arabic</item>
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Rafiq.Headline</item>

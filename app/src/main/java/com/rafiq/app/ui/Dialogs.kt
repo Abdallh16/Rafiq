@@ -60,15 +60,28 @@ object Dialogs {
             )
         )
 
-        MaterialAlertDialogBuilder(context)
+        val dialog = MaterialAlertDialogBuilder(context)
             .setTitle(title)
             .setView(container)
             .setNegativeButton("إلغاء", null)
-            .setPositiveButton(positive) { _, _ ->
+            .setPositiveButton(positive, null)
+            .create()
+
+        // The positive button is wired after show() so an empty field keeps the dialog open
+        // and says why, instead of closing and looking like nothing happened.
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val value = field.text?.toString()?.trim().orEmpty()
-                if (value.isNotEmpty()) onOk(value)
+                if (value.isEmpty()) {
+                    layout.error = "محتاج تكتب حاجة هنا"
+                } else {
+                    layout.error = null
+                    dialog.dismiss()
+                    onOk(value)
+                }
             }
-            .show()
+        }
+        dialog.show()
     }
 
     fun confirm(

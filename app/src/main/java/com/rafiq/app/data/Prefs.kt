@@ -52,6 +52,10 @@ class Prefs(private val db: RafiqDb) {
         get() = float(KEY_FONT, 1f).coerceIn(0.85f, 1.35f)
         set(value) = put(KEY_FONT, value.coerceIn(0.85f, 1.35f))
 
+    var role: String
+        get() = string(KEY_ROLE, "")
+        set(value) = put(KEY_ROLE, value)
+
     var lastSubjectId: Long
         get() = int(KEY_LAST_SUBJECT, -1).toLong()
         set(value) = put(KEY_LAST_SUBJECT, value)
@@ -80,6 +84,7 @@ class Prefs(private val db: RafiqDb) {
         const val KEY_THEME = "theme_mode"
         const val KEY_COLOR = "color_index"
         const val KEY_FONT = "font_scale"
+        const val KEY_ROLE = "role"
         const val KEY_LAST_SUBJECT = "last_subject"
         const val KEY_REM_ON = "reminders_enabled"
         const val KEY_REM_HOUR = "reminder_hour"

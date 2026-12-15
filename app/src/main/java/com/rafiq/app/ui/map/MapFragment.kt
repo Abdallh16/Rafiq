@@ -97,7 +97,7 @@ class MapFragment : Fragment() {
             b.mapView.visibility = View.VISIBLE
             b.mapView.setData(nodeList, linkList, fit)
             if (nodeList.isEmpty()) {
-                showEmpty("الخريطة فاضية. تقدر تضيف عقدة بنفسك، أو تبنيها من المكتبة على طول.", "ابنِ الخريطة من المكتبة")
+                showEmpty("الخريطة بتترسم من المحتوى اللي في المكتبة: كل باب وكل موضوع بيبقى عقدة متوصلة. تقدر كمان تضيف عقدة بإيدك.", "ابنِ الخريطة من المحتوى")
             } else {
                 hideEmpty()
             }
@@ -125,7 +125,7 @@ class MapFragment : Fragment() {
             (activity as? MainActivity)?.selectTab(R.id.nav_library)
             return
         }
-        if (b.btnEmptyAction.text == "ابنِ الخريطة من المكتبة") {
+        if (b.btnEmptyAction.text == "ابنِ الخريطة من المحتوى") {
             Bg.async({ Repo.buildMapFromLibrary(subject.id) }) { created ->
                 if (created == 0) {
                     toast("مفيش أبواب في المادة دي. ضيف أبواب وموضوعات الأول.")
@@ -140,13 +140,22 @@ class MapFragment : Fragment() {
     }
 
     private fun addNodeAtCenter() {
-        val (x, y) = binding?.mapView?.viewportCenterWorld() ?: (0f to 0f)
-        addNode(x, y)
+        val mapView = binding?.mapView
+        val center = if (mapView != null && mapView.width > 0) {
+            mapView.viewportCenterWorld()
+        } else {
+            0f to 0f
+        }
+        addNode(center.first, center.second)
     }
 
     private fun addNode(x: Float, y: Float) {
-        val subject = current ?: return
-        val b = binding ?: return
+        val subject = current ?: subjects.firstOrNull()
+        if (subject == null) {
+            toast("ضيف مادة الأول من المكتبة، وبعدها الخريطة هتشتغل.")
+            (activity as? MainActivity)?.selectTab(R.id.nav_library)
+            return
+        }
         val view = DialogNodeBinding.inflate(layoutInflater)
         val types = NodeType.entries
         view.typeInput.setAdapter(
@@ -167,8 +176,19 @@ class MapFragment : Fragment() {
                 val index = types.indexOfFirst { it.label == view.typeInput.text.toString() }
                 val type = if (index >= 0) types[index] else NodeType.TOPIC
                 val content = view.contentInput.text?.toString()?.trim().orEmpty()
-                Bg.async({ Repo.addNode(subject.id, type.key, title, content, x, y) }) {
-                    select(subject, fit = false)
+                Bg.async({
+                    val id = Repo.addNode(subject.id, type.key, title, content, x, y)
+                    id to Repo.nodeCount(subject.id)
+                }) { (newId, count) ->
+                    if (newId <= 0L) {
+                        toast("العقدة ماتخزنتش. جرّب تاني.")
+                        return@async
+                    }
+                    hideEmpty()
+                    // Always frame the whole map after an add: a node created at the viewport
+                    // centre of a not-yet-laid-out canvas landed at 0,0 and was never visible.
+                    select(subject, fit = true)
+                    toast("تمت إضافة «$title». الخريطة فيها $count عقدة.")
                 }
             }
             .show()
