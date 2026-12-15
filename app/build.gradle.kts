@@ -1,3 +1,4 @@
+import java.io.File
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,7 +17,10 @@ val signingStore = keystoreProps.getProperty("storeFile") ?: System.getenv("KEYS
 val signingStorePassword = keystoreProps.getProperty("storePassword") ?: System.getenv("KEYSTORE_PASSWORD")
 val signingAlias = keystoreProps.getProperty("keyAlias") ?: System.getenv("KEY_ALIAS")
 val signingKeyPassword = keystoreProps.getProperty("keyPassword") ?: System.getenv("KEY_PASSWORD")
-val canSign = signingStore != null && file("app/$signingStore").exists() || (signingStore != null && rootProject.file(signingStore).exists())
+val signingFile: File? = signingStore?.let { name ->
+    listOf(rootProject.file(name), rootProject.file("app/$name")).firstOrNull { it.exists() }
+}
+val canSign = signingFile != null
 
 android {
     namespace = "com.rafiq.app"
@@ -43,7 +47,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (canSign) {
                 signingConfig = signingConfigs.create("release") {
-                    storeFile = rootProject.file(signingStore!!).takeIf { it.exists() } ?: file("app/$signingStore")
+                    storeFile = signingFile
                     storePassword = signingStorePassword
                     keyAlias = signingAlias
                     keyPassword = signingKeyPassword
