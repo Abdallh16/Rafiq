@@ -17,14 +17,15 @@ object Ocr {
     private const val TAG = "RafiqOcr"
 
     /**
-     * The engine inside tess-two is Tesseract 3.05 (checked against the shipped native library),
-     * so the model must be the legacy-compatible one. tessdata_fast and tessdata_best are
-     * Tesseract 4 LSTM-only files and produce almost nothing with this engine.
+     * The engine is Tesseract 4 through Tesseract4Android, so the model must be an LSTM one.
+     * The previous engine was Tesseract 3.05, which cannot load any Arabic model that exists
+     * today: the 3.x-compatible Arabic traineddata no longer ships the legacy classifier, and
+     * Tesseract 3 asserts when it tries to load it. That is why OCR produced nonsense.
      */
     const val MODEL_URL =
-        "https://raw.githubusercontent.com/tesseract-ocr/tessdata/3.04.00/ara.traineddata"
-    const val MODEL_BYTES = 6_315_068L
-    private const val MIN_MODEL_BYTES = 5_000_000L
+        "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/ara.traineddata"
+    const val MODEL_BYTES = 1_432_056L
+    private const val MIN_MODEL_BYTES = 1_300_000L
     private const val DIR = "tessdata"
     private const val MODEL = "ara.traineddata"
 
@@ -113,7 +114,7 @@ object Ocr {
             ""
         } finally {
             try {
-                api.end()
+                api.recycle()
             } catch (_: Throwable) {
             }
         }

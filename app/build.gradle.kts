@@ -31,8 +31,8 @@ android {
         applicationId = "com.rafiq.app"
         minSdk = 29
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
         resourceConfigurations += listOf("ar")
         vectorDrawables.useSupportLibrary = true
         ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
@@ -85,6 +85,6 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.1")
     implementation("androidx.documentfile:documentfile:1.0.1")
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
-    implementation("com.rmtheis:tess-two:9.1.0")
+    implementation("com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.7.0")
     testImplementation("junit:junit:4.13.2")
 }
