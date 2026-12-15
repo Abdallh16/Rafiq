@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_pad">16dp</dimen>
+    <dimen name="card_pad">16dp</dimen>
+    <dimen name="row_pad_v">14dp</dimen>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رفيق</string>
+    <string name="channel_reminders">تذكير المراجعة</string>
+    <string name="channel_reminders_desc">تنبيه يومي بمواعيد المراجعة</string>
+    <string name="notif_title">وقت المراجعة</string>
+    <string name="reminder_test_title">إشعار تجريبي</string>
+    <string name="reminder_test_body">التذكير شغال. ده شكل الإشعار.</string>
+</resources>

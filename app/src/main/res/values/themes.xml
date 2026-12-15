@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Rafiq" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Rafiq.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Rafiq.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Rafiq.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Rafiq.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Rafiq.Caption</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Rafiq.Display</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="TextAppearance.Rafiq.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">23sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">4sp</item>
+    </style>
+    <style name="TextAppearance.Rafiq.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">12.5sp</item>
+    </style>
+
+    <style name="ThemeOverlay.Rafiq.Teal" parent="">
+        <item name="colorPrimary">#00696E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#9CF1F6</item>
+        <item name="colorOnPrimaryContainer">#002022</item>
+        <item name="colorSecondary">#4A6365</item>
+        <item name="colorSecondaryContainer">#CCE8EA</item>
+        <item name="colorOnSecondaryContainer">#051F21</item>
+        <item name="elevationOverlayColor">#00696E</item>
+        <item name="colorSurface">#F7FAFA</item>
+        <item name="colorSurfaceContainerLow">#EFF4F4</item>
+        <item name="colorSurfaceContainer">#E9EFEF</item>
+        <item name="colorSurfaceContainerHigh">#E3E9E9</item>
+        <item name="colorSurfaceContainerHighest">#DDE4E4</item>
+        <item name="colorOutlineVariant">#BFC9C9</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Indigo" parent="">
+        <item name="colorPrimary">#4A5C92</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#DBE1FF</item>
+        <item name="colorOnPrimaryContainer">#00174B</item>
+        <item name="colorSecondary">#5B5D72</item>
+        <item name="colorSecondaryContainer">#E0E1F9</item>
+        <item name="colorOnSecondaryContainer">#181A2C</item>
+        <item name="elevationOverlayColor">#4A5C92</item>
+        <item name="colorSurface">#F8F9FD</item>
+        <item name="colorSurfaceContainerLow">#F1F3F9</item>
+        <item name="colorSurfaceContainer">#EBEEF6</item>
+        <item name="colorSurfaceContainerHigh">#E5E9F2</item>
+        <item name="colorSurfaceContainerHighest">#DFE3EE</item>
+        <item name="colorOutlineVariant">#C2C6D6</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Amber" parent="">
+        <item name="colorPrimary">#7A5900</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FFDF9B</item>
+        <item name="colorOnPrimaryContainer">#261A00</item>
+        <item name="colorSecondary">#6C5D3F</item>
+        <item name="colorSecondaryContainer">#F5E0BB</item>
+        <item name="colorOnSecondaryContainer">#251A04</item>
+        <item name="elevationOverlayColor">#7A5900</item>
+        <item name="colorSurface">#FCFAF5</item>
+        <item name="colorSurfaceContainerLow">#F6F2E9</item>
+        <item name="colorSurfaceContainer">#F0EBE0</item>
+        <item name="colorSurfaceContainerHigh">#EAE4D7</item>
+        <item name="colorSurfaceContainerHighest">#E4DECF</item>
+        <item name="colorOutlineVariant">#CBC4B4</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Rose" parent="">
+        <item name="colorPrimary">#984061</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#FFD9E2</item>
+        <item name="colorOnPrimaryContainer">#3E0021</item>
+        <item name="colorSecondary">#74565F</item>
+        <item name="colorSecondaryContainer">#FFD9E2</item>
+        <item name="colorOnSecondaryContainer">#2B151C</item>
+        <item name="elevationOverlayColor">#984061</item>
+        <item name="colorSurface">#FDF8F9</item>
+        <item name="colorSurfaceContainerLow">#F8EFF2</item>
+        <item name="colorSurfaceContainer">#F2E8EC</item>
+        <item name="colorSurfaceContainerHigh">#ECE2E6</item>
+        <item name="colorSurfaceContainerHighest">#E6DCE0</item>
+        <item name="colorOutlineVariant">#D0C2C8</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Green" parent="">
+        <item name="colorPrimary">#3B6939</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#BCF0B4</item>
+        <item name="colorOnPrimaryContainer">#002204</item>
+        <item name="colorSecondary">#52634F</item>
+        <item name="colorSecondaryContainer">#D5E8CF</item>
+        <item name="colorOnSecondaryContainer">#111F10</item>
+        <item name="elevationOverlayColor">#3B6939</item>
+        <item name="colorSurface">#F8FAF7</item>
+        <item name="colorSurfaceContainerLow">#F0F5EE</item>
+        <item name="colorSurfaceContainer">#EAF0E8</item>
+        <item name="colorSurfaceContainerHigh">#E4EADF</item>
+        <item name="colorSurfaceContainerHighest">#DEE4D9</item>
+        <item name="colorOutlineVariant">#C4CCC0</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Slate" parent="">
+        <item name="colorPrimary">#4A6076</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CFE5FF</item>
+        <item name="colorOnPrimaryContainer">#041E2F</item>
+        <item name="colorSecondary">#55636F</item>
+        <item name="colorSecondaryContainer">#D9E4EF</item>
+        <item name="colorOnSecondaryContainer">#121D26</item>
+        <item name="elevationOverlayColor">#4A6076</item>
+        <item name="colorSurface">#F8F9FA</item>
+        <item name="colorSurfaceContainerLow">#F1F3F5</item>
+        <item name="colorSurfaceContainer">#EBEEF1</item>
+        <item name="colorSurfaceContainerHigh">#E5E8EC</item>
+        <item name="colorSurfaceContainerHighest">#DFE3E7</item>
+        <item name="colorOutlineVariant">#C3C8CE</item>
+    </style>
+</resources>

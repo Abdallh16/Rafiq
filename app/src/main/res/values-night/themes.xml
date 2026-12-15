@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Rafiq" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="fontFamily">@font/plex_arabic</item>
+        <item name="android:fontFamily">@font/plex_arabic</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Rafiq.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Rafiq.Title</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Rafiq.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Rafiq.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Rafiq.Caption</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Rafiq.Display</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="ThemeOverlay.Rafiq.Teal" parent="">
+        <item name="colorPrimary">#4FD8DF</item>
+        <item name="colorOnPrimary">#00363A</item>
+        <item name="colorPrimaryContainer">#004F53</item>
+        <item name="colorOnPrimaryContainer">#9CF1F6</item>
+        <item name="colorSecondary">#B0CCCE</item>
+        <item name="colorSecondaryContainer">#324B4D</item>
+        <item name="colorOnSecondaryContainer">#CCE8EA</item>
+        <item name="elevationOverlayColor">#4FD8DF</item>
+        <item name="colorSurface">#0E1414</item>
+        <item name="colorSurfaceContainerLow">#161C1C</item>
+        <item name="colorSurfaceContainer">#1A2121</item>
+        <item name="colorSurfaceContainerHigh">#1F2626</item>
+        <item name="colorSurfaceContainerHighest">#242B2B</item>
+        <item name="colorOutlineVariant">#3F4848</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Indigo" parent="">
+        <item name="colorPrimary">#B3C5FF</item>
+        <item name="colorOnPrimary">#13284D</item>
+        <item name="colorPrimaryContainer">#324478</item>
+        <item name="colorOnPrimaryContainer">#DBE1FF</item>
+        <item name="colorSecondary">#C4C5DD</item>
+        <item name="colorSecondaryContainer">#434659</item>
+        <item name="colorOnSecondaryContainer">#E0E1F9</item>
+        <item name="elevationOverlayColor">#B3C5FF</item>
+        <item name="colorSurface">#0F1117</item>
+        <item name="colorSurfaceContainerLow">#171A21</item>
+        <item name="colorSurfaceContainer">#1B1F27</item>
+        <item name="colorSurfaceContainerHigh">#20242D</item>
+        <item name="colorSurfaceContainerHighest">#252A34</item>
+        <item name="colorOutlineVariant">#414656</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Amber" parent="">
+        <item name="colorPrimary">#F3BF48</item>
+        <item name="colorOnPrimary">#402D00</item>
+        <item name="colorPrimaryContainer">#5C4200</item>
+        <item name="colorOnPrimaryContainer">#FFDF9B</item>
+        <item name="colorSecondary">#D8C4A0</item>
+        <item name="colorSecondaryContainer">#524629</item>
+        <item name="colorOnSecondaryContainer">#F5E0BB</item>
+        <item name="elevationOverlayColor">#F3BF48</item>
+        <item name="colorSurface">#14120D</item>
+        <item name="colorSurfaceContainerLow">#1C1913</item>
+        <item name="colorSurfaceContainer">#211E17</item>
+        <item name="colorSurfaceContainerHigh">#26231B</item>
+        <item name="colorSurfaceContainerHighest">#2B2820</item>
+        <item name="colorOutlineVariant">#4A453A</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Rose" parent="">
+        <item name="colorPrimary">#FFB1C8</item>
+        <item name="colorOnPrimary">#5E1133</item>
+        <item name="colorPrimaryContainer">#7B2949</item>
+        <item name="colorOnPrimaryContainer">#FFD9E2</item>
+        <item name="colorSecondary">#E3BDC6</item>
+        <item name="colorSecondaryContainer">#5A3F47</item>
+        <item name="colorOnSecondaryContainer">#FFD9E2</item>
+        <item name="elevationOverlayColor">#FFB1C8</item>
+        <item name="colorSurface">#150F11</item>
+        <item name="colorSurfaceContainerLow">#1D1719</item>
+        <item name="colorSurfaceContainer">#221C1E</item>
+        <item name="colorSurfaceContainerHigh">#272123</item>
+        <item name="colorSurfaceContainerHighest">#2C2628</item>
+        <item name="colorOutlineVariant">#4B4044</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Green" parent="">
+        <item name="colorPrimary">#A1D39A</item>
+        <item name="colorOnPrimary">#0A390D</item>
+        <item name="colorPrimaryContainer">#235024</item>
+        <item name="colorOnPrimaryContainer">#BCF0B4</item>
+        <item name="colorSecondary">#B9CCB4</item>
+        <item name="colorSecondaryContainer">#3A4B38</item>
+        <item name="colorOnSecondaryContainer">#D5E8CF</item>
+        <item name="elevationOverlayColor">#A1D39A</item>
+        <item name="colorSurface">#0F140E</item>
+        <item name="colorSurfaceContainerLow">#171D16</item>
+        <item name="colorSurfaceContainer">#1B221A</item>
+        <item name="colorSurfaceContainerHigh">#20271F</item>
+        <item name="colorSurfaceContainerHighest">#252C24</item>
+        <item name="colorOutlineVariant">#414A40</item>
+    </style>
+    <style name="ThemeOverlay.Rafiq.Slate" parent="">
+        <item name="colorPrimary">#B1C9E1</item>
+        <item name="colorOnPrimary">#1B3348</item>
+        <item name="colorPrimaryContainer">#334A5F</item>
+        <item name="colorOnPrimaryContainer">#CFE5FF</item>
+        <item name="colorSecondary">#BDC8D4</item>
+        <item name="colorSecondaryContainer">#3D4A55</item>
+        <item name="colorOnSecondaryContainer">#D9E4EF</item>
+        <item name="elevationOverlayColor">#B1C9E1</item>
+        <item name="colorSurface">#0F1215</item>
+        <item name="colorSurfaceContainerLow">#171A1E</item>
+        <item name="colorSurfaceContainer">#1B1F24</item>
+        <item name="colorSurfaceContainerHigh">#20242A</item>
+        <item name="colorSurfaceContainerHighest">#252A30</item>
+        <item name="colorOutlineVariant">#414750</item>
+    </style>
+</resources>

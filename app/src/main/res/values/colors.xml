@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="seed">#00696E</color>
+    <color name="launcher_bg">#0E3B3E</color>
+    <color name="launcher_fg">#9CF1F6</color>
+    <color name="node_subject">#00696E</color>
+    <color name="node_chapter">#4A5C92</color>
+    <color name="node_topic">#3B6939</color>
+    <color name="node_definition">#7A5900</color>
+    <color name="node_condition">#984061</color>
+    <color name="node_element">#4A6076</color>
+    <color name="node_note">#5F5F5F</color>
+    <color name="node_question">#7B2949</color>
+</resources>
